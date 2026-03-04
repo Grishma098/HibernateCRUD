@@ -30,16 +30,8 @@ public class ProductDAO {
     public void deleteProduct(int id) {
         Session session = HibernateUtil.getSessionFactory().openSession();
         Transaction tx = session.beginTransaction();
-
-        Product product = session.get(Product.class, id);
-
-        if (product != null) {
-            session.delete(product);
-            System.out.println("Product deleted successfully");
-        } else {
-            System.out.println("Product not found!");
-        }
-
+ Product product = session.get(Product.class, id);
+        session.delete(product);
         tx.commit();
         session.close();
     }
